@@ -1,6 +1,6 @@
-# Independent review of the simulation instrument
+# Separate agent review of the simulation instrument
 
-A separate reviewing agent inspected the rule implementation, reference implementation, frozen request boundaries, parser, and evidence bindings. The final bounded review found no unresolved material issue in that scope. This is an independent agent review, not clinical review or external peer review.
+A separate reviewing agent of the same model family as the producer (OpenAI Codex) inspected the rule implementation, reference implementation, frozen request boundaries, parser, and evidence bindings. The final bounded review found no unresolved material issue in that scope. Its independence is limited to a separate context; it is not clinical review or external peer review. The file name is kept so existing links resolve.
 
 The initial constructive review passed 19 checks after correcting one review-fixture expectation. That fixture expected a consecutive-days finding alone but also lacked RN headcount and charge coverage. The first 18/19 record and the corrected 19/19 record were preserved by the reviewer. No producer rule change was needed for that fixture.
 

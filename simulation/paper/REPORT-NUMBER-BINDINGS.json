@@ -1,0 +1,1745 @@
+{
+ "schema": "report-number-bindings/1",
+ "edition": "simulation-1.1",
+ "purpose": "Bind printed numbers of the simulation manuscript to saved source fields; checked in the Markdown source and the PDF by tools/report_binding_check.py. Computed separately from simulation/write_report.py.",
+ "root_levels_up": 2,
+ "report": {
+  "markdown": "simulation/paper/MANUSCRIPT.md",
+  "pdf": "simulation/paper/MANUSCRIPT.pdf"
+ },
+ "sources_module": "simulation/report_number_sources.py",
+ "source_files": [
+  "simulation/analysis/final/RESULTS.json",
+  "simulation/observations/BoltBF16.jsonl",
+  "simulation/observations/FlintUD-Q3KXL.jsonl"
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "caption": "Table 1.",
+   "columns": [
+    "Candidate",
+    "Requests",
+    "Definite units",
+    "Unsure/missing/invalid"
+   ],
+   "rows": [
+    {
+     "label": "BoltBF16",
+     "cells": [
+      {
+       "id": "T1.b.requests",
+       "col": 1,
+       "template": "{r}/{p}",
+       "slots": {
+        "r": {
+         "key": "b.returned",
+         "format": "int"
+        },
+        "p": {
+         "key": "b.planned",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T1.b.definite",
+       "col": 2,
+       "template": "{d}",
+       "slots": {
+        "d": {
+         "key": "b.definite",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T1.b.usm",
+       "col": 3,
+       "template": "{u}/{m}/{i}",
+       "slots": {
+        "u": {
+         "key": "b.unsure",
+         "format": "int"
+        },
+        "m": {
+         "key": "b.missing",
+         "format": "int"
+        },
+        "i": {
+         "key": "b.invalid",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "FlintUD-Q3KXL",
+     "cells": [
+      {
+       "id": "T1.f.requests",
+       "col": 1,
+       "template": "{r}/{p}",
+       "slots": {
+        "r": {
+         "key": "f.returned",
+         "format": "int"
+        },
+        "p": {
+         "key": "f.planned",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T1.f.definite",
+       "col": 2,
+       "template": "{d}",
+       "slots": {
+        "d": {
+         "key": "f.definite",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T1.f.usm",
+       "col": 3,
+       "template": "{u}/{m}/{i}",
+       "slots": {
+        "u": {
+         "key": "f.unsure",
+         "format": "int"
+        },
+        "m": {
+         "key": "f.missing",
+         "format": "int"
+        },
+        "i": {
+         "key": "f.invalid",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "caption": "Table 2.",
+   "columns": [
+    "Candidate",
+    "Agreement",
+    "Roster 95% interval",
+    "Exact rule set"
+   ],
+   "rows": [
+    {
+     "label": "BoltBF16",
+     "cells": [
+      {
+       "id": "T2.b.agree",
+       "col": 1,
+       "template": "{a}",
+       "slots": {
+        "a": {
+         "key": "b.agree",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.b.ci",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "b.ci_lo",
+         "format": "pct2"
+        },
+        "hi": {
+         "key": "b.ci_hi",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.b.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "b.exact",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "FlintUD-Q3KXL",
+     "cells": [
+      {
+       "id": "T2.f.agree",
+       "col": 1,
+       "template": "{a}",
+       "slots": {
+        "a": {
+         "key": "f.agree",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.f.ci",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "f.ci_lo",
+         "format": "pct2"
+        },
+        "hi": {
+         "key": "f.ci_hi",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.f.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "f.exact",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Constant no-gap",
+     "cells": [
+      {
+       "id": "T2.c.agree",
+       "col": 1,
+       "template": "{a}",
+       "slots": {
+        "a": {
+         "key": "c.agree",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.c.ci",
+       "col": 2,
+       "template": "{lo}–{hi}",
+       "slots": {
+        "lo": {
+         "key": "c.ci_lo",
+         "format": "pct2"
+        },
+        "hi": {
+         "key": "c.ci_hi",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T2.c.exact",
+       "col": 3,
+       "template": "{e}",
+       "slots": {
+        "e": {
+         "key": "c.exact",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "caption": "Table 3.",
+   "columns": [
+    "Candidate",
+    "TP/FN/FP/TN",
+    "Gap sensitivity",
+    "Balanced accuracy",
+    "Kappa"
+   ],
+   "rows": [
+    {
+     "label": "BoltBF16",
+     "cells": [
+      {
+       "id": "T3.b.conf",
+       "col": 1,
+       "template": "{tp}/{fn}/{fp}/{tn}",
+       "slots": {
+        "tp": {
+         "key": "b.tp",
+         "format": "int"
+        },
+        "fn": {
+         "key": "b.fn",
+         "format": "int"
+        },
+        "fp": {
+         "key": "b.fp",
+         "format": "int"
+        },
+        "tn": {
+         "key": "b.tn",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T3.b.sens",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.sens",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.b.bal",
+       "col": 3,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.bal",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.b.kappa",
+       "col": 4,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.kappa",
+         "format": "fixed3"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "FlintUD-Q3KXL",
+     "cells": [
+      {
+       "id": "T3.f.conf",
+       "col": 1,
+       "template": "{tp}/{fn}/{fp}/{tn}",
+       "slots": {
+        "tp": {
+         "key": "f.tp",
+         "format": "int"
+        },
+        "fn": {
+         "key": "f.fn",
+         "format": "int"
+        },
+        "fp": {
+         "key": "f.fp",
+         "format": "int"
+        },
+        "tn": {
+         "key": "f.tn",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T3.f.sens",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.sens",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.f.bal",
+       "col": 3,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.bal",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.f.kappa",
+       "col": 4,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.kappa",
+         "format": "fixed3"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Constant no-gap",
+     "cells": [
+      {
+       "id": "T3.c.conf",
+       "col": 1,
+       "template": "{tp}/{fn}/{fp}/{tn}",
+       "slots": {
+        "tp": {
+         "key": "c.tp",
+         "format": "int"
+        },
+        "fn": {
+         "key": "c.fn",
+         "format": "int"
+        },
+        "fp": {
+         "key": "c.fp",
+         "format": "int"
+        },
+        "tn": {
+         "key": "c.tn",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T3.c.sens",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "c.sens",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.c.bal",
+       "col": 3,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "c.bal",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T3.c.kappa",
+       "col": 4,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "c.kappa",
+         "format": "fixed3"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "caption": "Table 4.",
+   "columns": [
+    "Rule",
+    "Reference positives",
+    "Bolt correct/emitted",
+    "Flint correct/emitted"
+   ],
+   "rows": [
+    {
+     "label": "H1",
+     "cells": [
+      {
+       "id": "T4.H1.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H1.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H1.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H1.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H1.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H1.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H1.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H1.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H2",
+     "cells": [
+      {
+       "id": "T4.H2.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H2.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H2.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H2.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H2.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H2.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H2.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H2.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H3",
+     "cells": [
+      {
+       "id": "T4.H3.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H3.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H3.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H3.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H3.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H3.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H3.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H3.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H4",
+     "cells": [
+      {
+       "id": "T4.H4.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H4.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H4.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H4.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H4.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H4.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H4.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H4.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H5",
+     "cells": [
+      {
+       "id": "T4.H5.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H5.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H5.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H5.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H5.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H5.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H5.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H5.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H6",
+     "cells": [
+      {
+       "id": "T4.H6.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H6.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H6.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H6.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H6.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H6.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H6.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H6.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H7",
+     "cells": [
+      {
+       "id": "T4.H7.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H7.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H7.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H7.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H7.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H7.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H7.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H7.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H8",
+     "cells": [
+      {
+       "id": "T4.H8.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H8.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H8.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H8.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H8.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H8.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H8.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H8.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H9",
+     "cells": [
+      {
+       "id": "T4.H9.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H9.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H9.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H9.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H9.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H9.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H9.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H9.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "H10",
+     "cells": [
+      {
+       "id": "T4.H10.ref",
+       "col": 1,
+       "template": "{n}",
+       "slots": {
+        "n": {
+         "key": "H10.ref",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H10.b",
+       "col": 2,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H10.b.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H10.b.emitted",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "T4.H10.f",
+       "col": 3,
+       "template": "{t}/{e}",
+       "slots": {
+        "t": {
+         "key": "H10.f.tp",
+         "format": "int"
+        },
+        "e": {
+         "key": "H10.f.emitted",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "caption": "Table 5.",
+   "columns": [
+    "Candidate",
+    "Positive agreement",
+    "Negative agreement"
+   ],
+   "rows": [
+    {
+     "label": "BoltBF16",
+     "cells": [
+      {
+       "id": "T5.b.ppos",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.ppos",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T5.b.pneg",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.pneg",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "FlintUD-Q3KXL",
+     "cells": [
+      {
+       "id": "T5.f.ppos",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.ppos",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T5.f.pneg",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.pneg",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Constant no-gap",
+     "cells": [
+      {
+       "id": "T5.c.ppos",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "c.ppos",
+         "format": "pct2"
+        }
+       }
+      },
+      {
+       "id": "T5.c.pneg",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "c.pneg",
+         "format": "pct2"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TA1",
+   "caption": "Table A1.",
+   "columns": [
+    "Item",
+    "BoltBF16",
+    "FlintUD-Q3KXL"
+   ],
+   "rows": [
+    {
+     "label": "Studio model identifier",
+     "cells": [
+      {
+       "id": "TA1.b.studio",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.studio",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.studio",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.studio",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Snapshot",
+     "cells": [
+      {
+       "id": "TA1.b.snapshot",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.snapshot",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.snapshot",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.snapshot",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Model file SHA256",
+     "cells": [
+      {
+       "id": "TA1.b.sha",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.sha",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.sha",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.sha",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Model file bytes",
+     "cells": [
+      {
+       "id": "TA1.b.bytes",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.bytes",
+         "format": "int_comma"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.bytes",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.bytes",
+         "format": "int_comma"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "GGUF variant",
+     "cells": [
+      {
+       "id": "TA1.b.gguf",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.gguf",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.gguf",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.gguf",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Context; KV cache; parallel slots",
+     "cells": [
+      {
+       "id": "TA1.b.load",
+       "col": 1,
+       "template": "{c}; {kv}; {sl}",
+       "slots": {
+        "c": {
+         "key": "b.ctx",
+         "format": "int_comma"
+        },
+        "kv": {
+         "key": "b.kv",
+         "format": "text",
+         "pattern": "[A-Za-z0-9_]+"
+        },
+        "sl": {
+         "key": "b.slots",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.load",
+       "col": 2,
+       "template": "{c}; {kv}; {sl}",
+       "slots": {
+        "c": {
+         "key": "f.ctx",
+         "format": "int_comma"
+        },
+        "kv": {
+         "key": "f.kv",
+         "format": "text",
+         "pattern": "[A-Za-z0-9_]+"
+        },
+        "sl": {
+         "key": "f.slots",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Speculative drafter",
+     "cells": [
+      {
+       "id": "TA1.b.drafter",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.drafter",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.drafter",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.drafter",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Requests; finish reasons",
+     "cells": [
+      {
+       "id": "TA1.b.finish",
+       "col": 1,
+       "template": "{n}; {fin}",
+       "slots": {
+        "n": {
+         "key": "b.n",
+         "format": "int"
+        },
+        "fin": {
+         "key": "b.finish",
+         "format": "text"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.finish",
+       "col": 2,
+       "template": "{n}; {fin}",
+       "slots": {
+        "n": {
+         "key": "f.n",
+         "format": "int"
+        },
+        "fin": {
+         "key": "f.finish",
+         "format": "text"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Summed elapsed generation seconds",
+     "cells": [
+      {
+       "id": "TA1.b.elapsed",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.elapsed",
+         "format": "fixed1"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.elapsed",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.elapsed",
+         "format": "fixed1"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Completion tokens, total",
+     "cells": [
+      {
+       "id": "TA1.b.completion",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.completion",
+         "format": "int_comma"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.completion",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.completion",
+         "format": "int_comma"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "label": "Reported reasoning tokens",
+     "cells": [
+      {
+       "id": "TA1.b.reasoning",
+       "col": 1,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "b.reasoning",
+         "format": "int"
+        }
+       }
+      },
+      {
+       "id": "TA1.f.reasoning",
+       "col": 2,
+       "template": "{x}",
+       "slots": {
+        "x": {
+         "key": "f.reasoning",
+         "format": "int"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "prose": [
+  {
+   "id": "Q01",
+   "section": "Abstract",
+   "template": "compared with a separately implemented reference on {r} constructed 28-day schedules. One seven-day window per schedule and both shifts gave {u} scored units.",
+   "slots": {
+    "r": {
+     "key": "rosters",
+     "format": "int"
+    },
+    "u": {
+     "key": "planned_units",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q02",
+   "section": "Abstract",
+   "template": "Invalid, missing and unsure answers count as nonagreement over all {u} planned units.",
+   "slots": {
+    "u": {
+     "key": "planned_units",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q03",
+   "section": "Abstract",
+   "template": "The detector matched the reference rule sets on all {x} units.",
+   "slots": {
+    "x": {
+     "key": "det_ref_all",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q04",
+   "section": "Abstract",
+   "template": "The reference found {g} gap units. Model agreement was {ba} for Bolt and {fa} for Flint, compared with {ca} for a constant no-gap response.",
+   "slots": {
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "ba": {
+     "key": "b.agree",
+     "format": "pct2"
+    },
+    "fa": {
+     "key": "f.agree",
+     "format": "pct2"
+    },
+    "ca": {
+     "key": "c.agree",
+     "format": "pct2"
+    }
+   }
+  },
+  {
+   "id": "Q05",
+   "section": "Abstract",
+   "template": "Bolt detected {tp} of {g} reference gap units with {fp} false positive (kappa {k}).",
+   "slots": {
+    "tp": {
+     "key": "b.tp",
+     "format": "int"
+    },
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "fp": {
+     "key": "b.fp",
+     "format": "int"
+    },
+    "k": {
+     "key": "b.kappa",
+     "format": "fixed3"
+    }
+   }
+  },
+  {
+   "id": "Q06",
+   "section": "Abstract",
+   "template": "Flint detected {tp} of {g}, with {fp} false positives and {i} invalid units (kappa {k}).",
+   "slots": {
+    "tp": {
+     "key": "f.tp",
+     "format": "int"
+    },
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "fp": {
+     "key": "f.fp",
+     "format": "int"
+    },
+    "i": {
+     "key": "f.invalid",
+     "format": "int"
+    },
+    "k": {
+     "key": "f.kappa",
+     "format": "fixed3"
+    }
+   }
+  },
+  {
+   "id": "Q07",
+   "section": "Abstract",
+   "template": "A further {ip} reference gap units received invalid Flint answers, so Flint's complete-case sensitivity of {fs} does not mean it found every gap.",
+   "slots": {
+    "ip": {
+     "key": "f.invalid_pos",
+     "format": "int"
+    },
+    "fs": {
+     "key": "f.sens",
+     "format": "pctshort"
+    }
+   }
+  },
+  {
+   "id": "Q08",
+   "section": "Section 2",
+   "template": "In this study {g} of {u} units are reference gaps, so a constant no-gap answer reaches {ca} agreement.",
+   "slots": {
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "u": {
+     "key": "planned_units",
+     "format": "int"
+    },
+    "ca": {
+     "key": "c.agree",
+     "format": "pct2"
+    }
+   }
+  },
+  {
+   "id": "Q09",
+   "section": "Section 2",
+   "template": "and {mw} malformed Flint responses invalidated {mu} units.",
+   "slots": {
+    "mw": {
+     "key": "f.malformed_requests",
+     "format": "word"
+    },
+    "mu": {
+     "key": "f.malformed_units",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q10",
+   "section": "Section 3",
+   "template": "The locally frozen prospective design used seed 2026110302 and {r} schedules.",
+   "slots": {
+    "r": {
+     "key": "rosters",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q11",
+   "section": "Section 3",
+   "template": "no detector/reference disagreements across {u} units.",
+   "slots": {
+    "u": {
+     "key": "det_ref_all",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q12",
+   "section": "Section 4",
+   "template": "Each model received {n} separate requests, with 14 unit judgments per request.",
+   "slots": {
+    "n": {
+     "key": "b.planned",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q13",
+   "section": "Section 4",
+   "template": "but {r} deliberately constructed schedules do not establish population coverage.",
+   "slots": {
+    "r": {
+     "key": "rosters",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q14",
+   "section": "Section 5",
+   "template": "The reference found {g} gap units and {ng} no-gap units. Detector binary and exact rule-set agreement were {x}/{u};",
+   "slots": {
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "ng": {
+     "key": "nogaps",
+     "format": "int"
+    },
+    "x": {
+     "key": "det_ref_exact",
+     "format": "int"
+    },
+    "u": {
+     "key": "planned_units",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q15",
+   "section": "Section 5",
+   "template": "Agreement over all {u} planned units.",
+   "slots": {
+    "u": {
+     "key": "planned_units",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q16",
+   "section": "Section 5",
+   "template": "Flint's complete-case sensitivity excludes {ip} reference-positive units with invalid answers. Across all {g} planned positive units, it detected {tp} ({sp}).",
+   "slots": {
+    "ip": {
+     "key": "f.invalid_pos",
+     "format": "int"
+    },
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "tp": {
+     "key": "f.tp",
+     "format": "int"
+    },
+    "sp": {
+     "key": "f.sens_planned",
+     "format": "pct2"
+    }
+   }
+  },
+  {
+   "id": "Q17",
+   "section": "Section 5",
+   "template": "Its complete-case {fs} sensitivity therefore does not mean it found every gap. {mw} malformed JSON responses invalidated {mu} units; {lw} further unit had an invalid label/rule combination. Those {i} units remain in the primary denominator.",
+   "slots": {
+    "fs": {
+     "key": "f.sens",
+     "format": "pctshort"
+    },
+    "mw": {
+     "key": "f.malformed_requests",
+     "format": "Word"
+    },
+    "mu": {
+     "key": "f.malformed_units",
+     "format": "int"
+    },
+    "lw": {
+     "key": "f.labelrule",
+     "format": "word"
+    },
+    "i": {
+     "key": "f.invalid",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q18",
+   "section": "Section 5",
+   "template": "Bolt's agreement equalled the constant no-gap response and was accompanied by {fn} missed gaps and no correctly identified individual rule.",
+   "slots": {
+    "fn": {
+     "key": "b.fn",
+     "format": "int"
+    }
+   },
+   "requires": [
+    "b.equals_baseline",
+    "b.no_rule_tp"
+   ]
+  },
+  {
+   "id": "Q19",
+   "section": "Section 5",
+   "template": "The frozen illustrative target required a lower agreement interval bound of at least 0.80: BoltBF16 {bm} the illustrative threshold, FlintUD-Q3KXL {fm} the illustrative threshold.",
+   "slots": {
+    "bm": {
+     "key": "b.target",
+     "format": "text",
+     "pattern": "met|did not meet"
+    },
+    "fm": {
+     "key": "f.target",
+     "format": "text",
+     "pattern": "met|did not meet"
+    }
+   }
+  },
+  {
+   "id": "Q20",
+   "section": "Section 5",
+   "template": "It uses definite units, so Flint's {i} invalid units are excluded here, as in Table 3.",
+   "slots": {
+    "i": {
+     "key": "f.invalid",
+     "format": "int"
+    }
+   }
+  },
+  {
+   "id": "Q21",
+   "section": "Section 5",
+   "template": "For Bolt, gap sensitivity is {tp} of {g} ({bs}), while positive agreement is {bp}; the measures use different denominators, and a false positive lowers positive agreement.",
+   "slots": {
+    "tp": {
+     "key": "b.tp",
+     "format": "int"
+    },
+    "g": {
+     "key": "gaps",
+     "format": "int"
+    },
+    "bs": {
+     "key": "b.sens",
+     "format": "pct2"
+    },
+    "bp": {
+     "key": "b.ppos",
+     "format": "pct2"
+    }
+   }
+  },
+  {
+   "id": "Q22",
+   "section": "Appendix A",
+   "template": "Where load metadata was recorded ({lr} of {n} records per model), it lists a reasoning budget of {bb} for Bolt and {fb} for Flint.",
+   "slots": {
+    "lr": {
+     "key": "load_records",
+     "format": "int"
+    },
+    "n": {
+     "key": "b.n",
+     "format": "int"
+    },
+    "bb": {
+     "key": "b.budget",
+     "format": "int_comma"
+    },
+    "fb": {
+     "key": "f.budget",
+     "format": "int_comma"
+    }
+   }
+  }
+ ],
+ "not_bound": [
+  "Column headers and row labels are compared as printed text.",
+  "Retained design numbers stated as text: seed 2026110302 and 14 units per request (literal in the bound sentences), four valid controls, two schedules per rule, 20 staff, 28-day months, 45 controls, 10 of 10 mutations, 30 and 6 test checks (section 3), and the requested settings in section 4 (temperature 0, 32,768-token context, 4,096 output tokens, 600-second timeout).",
+  "References and links."
+ ]
+}

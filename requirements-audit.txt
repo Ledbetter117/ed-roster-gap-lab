@@ -1,0 +1,2 @@
+# CI advisory client only; kept separate from the standard-library core and the optional report renderer.
+pip-audit==2.10.1

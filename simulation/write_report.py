@@ -1,125 +1,202 @@
-"""Render the simulation report from saved, completed observations and analysis."""
+"""Generate the simulation manuscript from saved, completed observations and analysis.
+
+Edition simulation-1.1. The manuscript text lives in paper/MANUSCRIPT.template.md. Every value written as a
+{{name}} field in that template is computed here from analysis/final/RESULTS.json and the two saved observation
+files, not typed by hand. Unknown or unused template fields stop the run. Numbers written directly in the
+template, such as the design and validation counts in section 3, are not generated here; the separate
+checker tools/report_binding_check.py lists exactly which printed numbers are bound to saved fields.
+
+    python -B simulation/write_report.py simulation/analysis/final/RESULTS.json --out NEW_DIRECTORY
+    python -B simulation/write_report.py simulation/analysis/final/RESULTS.json --check simulation/paper/MANUSCRIPT.md
+
+--out writes MANUSCRIPT.md and REPORT-SOURCE.json into a new directory (an existing directory is refused).
+--check regenerates the text in memory, writes nothing, and exits 1 if the named file differs.
+Standard library only. No model or network call.
+"""
 from pathlib import Path
-import argparse,hashlib,json
+import argparse, hashlib, json, re, sys
 
-def pct(value):return 'NA' if value is None else f'{100*value:.2f}%'
-def number(value):return 'NA' if value is None else f'{value:.3f}'
-def interval(values):return '–'.join(pct(x) for x in values)
+HERE = Path(__file__).resolve().parent
+RATERS = ('BoltBF16', 'FlintUD-Q3KXL')
+WORDS = {0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
 
-def render(result):
+
+def pct(value):
+    return 'NA' if value is None else f'{100 * value:.2f}%'
+
+
+def pct_short(value):
+    """Whole percentages without decimals (prose); otherwise the table format."""
+    if value is None:
+        return 'NA'
+    scaled = round(100 * value, 6)
+    return f'{scaled:.0f}%' if scaled == int(scaled) else pct(value)
+
+
+def number(value):
+    return 'NA' if value is None else f'{value:.3f}'
+
+
+def interval(values):
+    return '–'.join(pct(x) for x in values)
+
+
+def word(n):
+    return WORDS[n] if n in WORDS else f'{n:,}'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def observation_fields(path):
+    rows = [json.loads(line) for line in Path(path).read_text(encoding='utf8').splitlines() if line.strip()]
+    meta = [r['metadata'] for r in rows]
+    models = {json.dumps(m['model'], sort_keys=True) for m in meta}
+    if len(models) != 1:
+        raise ValueError(f'{path}: more than one model identity')
+    model = json.loads(models.pop())
+    loaded = [m['effective_settings'] for m in meta if 'reasoning_budget' in m['effective_settings']]
+    first = loaded[0] if loaded else {}
+    finish = {}
+    for m in meta:
+        finish[m['finish_reason']] = finish.get(m['finish_reason'], 0) + 1
+    budgets = {s['reasoning_budget'] for s in loaded}
+    if len(budgets) != 1:
+        raise ValueError(f'{path}: recorded reasoning budgets differ: {sorted(budgets)}')
+    return {
+        'n': len(rows), 'model': model, 'first_load': first, 'load_records': len(loaded), 'budget': budgets.pop(),
+        'drafter': {m['drafter']['spec_drafter_kind'] for m in meta if m.get('drafter')},
+        'finish': finish,
+        'elapsed': sum(m['elapsed_seconds'] for m in meta),
+        'completion': sum(m['usage']['completion_tokens'] for m in meta),
+        'reasoning': sum(m['usage']['completion_tokens_details']['reasoning_tokens'] for m in meta),
+    }
+
+
+def fields(result, observations):
     if not result['model_study_operationally_complete']:
         raise ValueError('Both planned model batches need a returned answer or failure record')
-    raters=result['raters'];baseline=result['descriptive_always_no_gap_baseline']
-    agreement=[];classification=[];coverage=[];rules=[]
-    for r in raters:
-        s=r['summary'];c=s['complete_case_confusion'];status=s['status_counts']
-        agreement.append(f"| {r['rater']} | {pct(s['primary_agreement'])} | {interval(s['primary_agreement_roster_bootstrap_95ci'])} | {pct(s['exact_rule_set_match_planned'])} |")
-        classification.append(f"| {r['rater']} | {c['tp']}/{c['fn']}/{c['fp']}/{c['tn']} | {pct(s['complete_case_sensitivity'])} | {pct(s['complete_case_balanced_accuracy'])} | {number(s['complete_case_kappa'])} |")
-        coverage.append(f"| {r['rater']} | {r['returned_unique_planned_requests']}/24 | {status['definite']} | {status['unsure']}/{status['missing']}/{status['invalid']} |")
-    for h in (f'H{i}' for i in range(1,11)):
-        values=[r['summary']['per_rule'][h] for r in raters]
-        rules.append(f"| {h} | {values[0]['reference_positive_units']} | {values[0]['true_positive_units']}/{values[0]['emitted_units']} | {values[1]['true_positive_units']}/{values[1]['emitted_units']} |")
-    a,b=[r['summary'] for r in raters]
-    gaps=sum(bool(u['reference_rules']) for u in raters[0]['units'])
-    detected=[r['summary']['complete_case_confusion']['tp'] for r in raters]
-    invalid_gaps=sum(u['status']=='invalid' and bool(u['reference_rules']) for u in raters[1]['units'])
-    target=', '.join(r['rater']+(' met' if r['summary']['illustrative_target_lower_bound_0_80_met'] else ' did not meet')+' the illustrative threshold' for r in raters)
-    return f'''# Ten hypothetical roster rules: constructive validation and a two-model agreement study
+    raters = {r['rater']: r for r in result['raters']}
+    if tuple(raters) != RATERS:
+        raise ValueError('unexpected rater set')
+    b, f = (raters[name] for name in RATERS)
+    units = b['units']
+    gaps = sum(bool(u['reference_rules']) for u in units)
+    M = {
+        'planned_units': result['planned_units'], 'det_ref_exact': result['detector_reference_exact_units'],
+        'n_rosters': len({u['roster_id'] for u in units}), 'ref_gaps': gaps, 'ref_nogaps': len(units) - gaps,
+    }
+    baseline = result['descriptive_always_no_gap_baseline']
+    for key, s, ci in (('b', b['summary'], b['summary']['primary_agreement_roster_bootstrap_95ci']),
+                       ('f', f['summary'], f['summary']['primary_agreement_roster_bootstrap_95ci']),
+                       ('base', baseline['metrics'], baseline['primary_agreement_roster_bootstrap_95ci'])):
+        c = s['complete_case_confusion']
+        M[f'{key}_agree'] = pct(s['primary_agreement'])
+        M[f'{key}_exact'] = pct(s['exact_rule_set_match_planned'])
+        M[f'{key}_ci'] = interval(ci)
+        M[f'{key}_conf'] = f"{c['tp']}/{c['fn']}/{c['fp']}/{c['tn']}"
+        M[f'{key}_sens'] = pct(s['complete_case_sensitivity'])
+        M[f'{key}_bal'] = pct(s['complete_case_balanced_accuracy'])
+        M[f'{key}_kappa'] = number(s['complete_case_kappa'])
+        positive, negative = 2 * c['tp'] + c['fn'] + c['fp'], 2 * c['tn'] + c['fn'] + c['fp']
+        M[f'{key}_ppos'] = pct(2 * c['tp'] / positive) if positive else 'NA'
+        M[f'{key}_pneg'] = pct(2 * c['tn'] / negative) if negative else 'NA'
+    for key, rater in (('b', b), ('f', f)):
+        s = rater['summary']; c = s['complete_case_confusion']; status = s['status_counts']
+        M[f'{key}_requests'] = f"{rater['returned_unique_planned_requests']}/{rater['planned_requests']}"
+        M[f'{key}_definite'] = status['definite']
+        M[f'{key}_usm'] = f"{status['unsure']}/{status['missing']}/{status['invalid']}"
+        M[f'{key}_tp'] = c['tp']
+    M['b_fn'] = b['summary']['complete_case_confusion']['fn']
+    M['f_fp'] = f['summary']['complete_case_confusion']['fp']
+    M['b_fp_phrase'] = f"{b['summary']['complete_case_confusion']['fp']} false positive" + ('' if b['summary']['complete_case_confusion']['fp'] == 1 else 's')
+    M['f_invalid'] = f['summary']['status_counts']['invalid']
+    M['f_sens_short'] = pct_short(f['summary']['complete_case_sensitivity'])
+    M['f_invalid_pos'] = sum(u['status'] == 'invalid' and bool(u['reference_rules']) for u in f['units'])
+    M['f_sens_planned'] = pct(f['summary']['complete_case_confusion']['tp'] / gaps)
+    malformed = [r for r in f['request_results'] if r['unit_status_counts'] == {'invalid': 14}]
+    labelrule = sum(u['status'] == 'invalid' and u.get('reason') == 'Invalid label/rule combination' for u in f['units'])
+    if sum(sum(r['unit_status_counts'].values()) for r in malformed) + labelrule != M['f_invalid']:
+        raise ValueError('invalid-unit accounting does not reconcile')
+    M['f_malformed_requests_word'] = word(len(malformed))
+    M['f_malformed_requests_word_cap'] = word(len(malformed)).capitalize()
+    M['f_malformed_units'] = sum(sum(r['unit_status_counts'].values()) for r in malformed)
+    M['f_labelrule_word'] = word(labelrule)
+    M['n_requests'] = b['planned_requests']
+    for i in range(1, 11):
+        rb, rf = b['summary']['per_rule'][f'H{i}'], f['summary']['per_rule'][f'H{i}']
+        M[f'h{i}_ref'] = rb['reference_positive_units']
+        M[f'h{i}_b'] = f"{rb['true_positive_units']}/{rb['emitted_units']}"
+        M[f'h{i}_f'] = f"{rf['true_positive_units']}/{rf['emitted_units']}"
+    M['target_phrase'] = ', '.join(r['rater'] + (' met' if r['summary']['illustrative_target_lower_bound_0_80_met'] else ' did not meet')
+                                   + ' the illustrative threshold' for r in (b, f))
+    loads = set()
+    for key, name in (('b', RATERS[0]), ('f', RATERS[1])):
+        o = observation_fields(Path(observations) / f'{name}.jsonl')
+        s = o['first_load']
+        M[f'{key}_studio'] = o['model']['studio_id']
+        M[f'{key}_snapshot'] = o['model']['snapshot']
+        M[f'{key}_sha'] = o['model']['sha256']
+        M[f'{key}_bytes'] = f"{o['model']['bytes']:,}"
+        M[f'{key}_gguf'] = s['gguf_variant']
+        M[f'{key}_load'] = f"{s['context_length']:,}; {s['cache_type_kv']}; {s['parallel_slots']}"
+        M[f'{key}_drafter'] = ', '.join(sorted(o['drafter']))
+        M[f'{key}_finish'] = f"{o['n']}; " + ', '.join(f'{k} {v}' for k, v in sorted(o['finish'].items()))
+        M[f'{key}_elapsed'] = f"{o['elapsed']:.1f}"
+        M[f'{key}_completion'] = f"{o['completion']:,}"
+        M[f'{key}_reasoning'] = o['reasoning']
+        M[f'{key}_budget'] = f"{o['budget']:,}"
+        loads.add(o['load_records'])
+        if o['n'] != M['n_requests']:
+            raise ValueError(f'{name}: observation count differs from planned requests')
+    if len(loads) != 1:
+        raise ValueError('load-metadata record counts differ between models')
+    M['load_records'] = loads.pop()
+    return {k: str(v) for k, v in M.items()}
 
-Simulation study and software report. No human participants or clinical validation.
 
-## Abstract
+def render(template_text, values):
+    used = set(re.findall(r'\{\{([a-z0-9_]+)\}\}', template_text))
+    unknown, unused = used - set(values), set(values) - used
+    if unknown or unused:
+        raise ValueError(f'template fields unknown={sorted(unknown)} unused={sorted(unused)}')
+    text = re.sub(r'\{\{([a-z0-9_]+)\}\}', lambda m: values[m[1]], template_text)
+    if '{{' in text or '}}' in text:
+        raise ValueError('unreplaced template marker')
+    return text
 
-We implemented ten explicit hypothetical staffing constraints and tested a rule detector against a separately implemented reference on 24 constructed 28-day schedules. One seven-day window per schedule and both shifts gave 336 scored units. The schedules, prompts, design, and metrics were frozen before reference scoring or model calls. Two local model candidates, BoltBF16 and FlintUD-Q3KXL, judged the same structured facts in separate requests without detector answers or generator intent. The detector matched the reference rule sets on all 336 units. Model agreement was {pct(a['primary_agreement'])} for Bolt and {pct(b['primary_agreement'])} for Flint, compared with {pct(baseline['metrics']['primary_agreement'])} for a constant no-gap response. Bolt detected {detected[0]} of {gaps} reference gap units with {a['complete_case_confusion']['fp']} false positive. Flint detected {detected[1]} of {gaps}, with {b['complete_case_confusion']['fp']} false positives and {b['status_counts']['invalid']} invalid units. These results describe the fixed synthetic task; they do not establish clinical competence or safe staffing. The source, raw model responses to synthetic inputs, failures, prospective records, and scoring commands support independent reproduction.
-
-## 1. Purpose and scope
-
-This study asks whether explicit hypothetical scheduling rules can be implemented consistently and whether local models apply those same rules to supplied facts. It separates software correctness on constructed cases from agreement with model judgments. Neither outcome substitutes for clinical validation.
-
-The project began with a proposed detector-versus-founder-judgment study. That protocol and its earlier numerical demonstration are preserved. A later explicit authorization permitted a separate simulation edition using fictitious operational choices and actual model observations. This report completes that simulation study. It does not relabel models as humans or claim that the original human-label endpoint was measured.
-
-The successor implements all ten named interfaces. H1 checks the assigned non-orientee RN minimum by census band; H2 checks charge qualification; H3 checks TRIAGE and RESUS competencies; H4 checks unavailability with explicit exceptions; H5 checks 12-hour rest; H6 flags every block on a fourth or later consecutive worked day; H7 checks a fictional 14-day upper hours cap; H8 checks a named, co-assigned RN preceptor with capacity one; H9 checks multiple distinct places in a block; H10 checks fictional traveler dates and allowed shifts. Exact thresholds and edge cases are in PROTOCOL.json. These are study assumptions, not clinical policy. H7 does not enforce minimum hours, and H10 does not interpret legal contracts. H6 intentionally differs from the historical engine's first-crossing reporting.
-
-## 2. Prospective design and implementation
-
-The locally frozen prospective design used seed 2026110302 and 24 schedules. Four were valid controls; two schedules targeted each of H1–H10. Target types were shuffled before generation. Each schedule contained 20 synthetic staff in alternating two-day crews and spanned a fictional 28-day month. A seeded week was selected for scoring. Perturbations could produce more than one violation, so the target name was not used as a reference label.
-
-The detector normalizes each assigned person's prior-shift rest, consecutive worked dates, cumulative period hours, competencies, exceptions, preceptor, places, and traveler terms. A second implementation computes rule sets directly from raw assignments and histories using a different organization of the calculations. It imports neither the detector nor the generator intent. Both implementations were authored in the same AI-assisted work context. This is separation of implementation, not independent human ground truth.
-
-Manual controls cover each rule, equality boundaries, the period reset, duplicate rows, preceptor eligibility, and exceptions. Ten rule-removal mutations each disable one rule and must be caught by its corresponding control. The final constructed validation has 45 passing controls, 10 of 10 mutations caught, and no detector/reference disagreements across 336 units. The analysis suite has 30 passing checks; the command-line suite has 6. Independent review added constructed checks and identified evidence-binding and generation-finish handling gaps; those were repaired with regression tests before final model scoring.
-
-Protocol, input, and source hashes preserve the prospective state. Post-freeze changes added strict malformed-input validation, a runnable command, exclusive output creation, label/source binding, and refusal of incomplete generation finishes. They did not alter any frozen roster, prompt, or valid-data rule verdict. Original source files and earlier validation records remain available. The amendment states that reference outcomes were visible but model answers had not yet been read by the implementation agent.
-
-## 3. Model observations and analysis
-
-BoltBF16 and FlintUD-Q3KXL were prespecified local model candidates. Their names identify operationally available models, not clinical or expert qualifications. Each received 24 separate requests, with 14 unit judgments per request. The system prompt, exact user prompts, model setting contract, model file identifiers and hashes, finish reasons, token counts, and elapsed generation times are retained. The requested settings were temperature 0, a 32,768-token context, 4,096 maximum output tokens, thinking off, and a 600-second request timeout. Requested settings and runtime-reported settings are distinguished in the public metadata. No answer-driven repair or feedback was supplied.
-
-The task provided structured facts rather than raw roster images. In particular, models received already calculated rest, consecutive-day, and cumulative-hour context. They did not receive detector or reference judgments, generator intent, or perturbation names. This tests assisted application of rules, not unassisted interpretation of schedules. Both models used the same frozen prompt; model and quantization differences remain part of the comparison.
-
-The accepted answer is a JSON object with the exact request identity and unit IDs. Unknown or duplicate units, wrong request IDs, and extra schema fields invalidate the request. Missing requested units remain missing. Bad label/rule combinations invalidate that unit. A complete JSON code fence is accepted; arbitrary prose is not repaired. Missing, invalid, unsure, and execution-failed answers count as nonagreement over all 336 planned units. Complete-case statistics are named separately.
-
-Primary outcomes are detector/reference agreement and each model's gap/no-gap agreement with the reference and detector. Secondary outcomes include coverage, exact rule-set match, per-rule precision and recall, sensitivity, specificity, balanced accuracy, and Cohen's kappa [1]. The code reports undefined denominators as null, not zero. We estimated descriptive 95% intervals using 2,000 percentile resamples of whole rosters with seed 2026110303. Resampling clusters preserves their internal dependence [2], but 24 deliberately constructed schedules do not establish population coverage.
-
-## 4. Results
-
-The reference found 46 gap units and 290 no-gap units. Detector binary and exact rule-set agreement were 336/336; precision and recall for each rule were 1.0 on the constructed design. This is observed performance on these controls, not a guarantee for arbitrary schedules.
-
-Table 1. Returned requests and unit-level answer status. The last column reports unsure/missing/invalid units.
-
-| Candidate | Requests | Definite units | Unsure/missing/invalid |
-|---|---:|---:|---:|
-{chr(10).join(coverage)}
-
-Table 2. Agreement over all 336 planned units. Detector and reference comparisons are identical because their labels match.
-
-| Candidate | Agreement | Roster 95% interval | Exact rule set |
-|---|---:|---|---:|
-{chr(10).join(agreement)}
-| Constant no-gap | {pct(baseline['metrics']['primary_agreement'])} | {interval(baseline['primary_agreement_roster_bootstrap_95ci'])} | {pct(baseline['metrics']['exact_rule_set_match_planned'])} |
-
-Table 3. Complete-case classification. Counts are true positives/false negatives/false positives/true negatives. Only definite units are included here; invalid, missing, and unsure units remain in Table 2.
-
-| Candidate | TP/FN/FP/TN | Gap sensitivity | Balanced accuracy | Kappa |
-|---|---|---:|---:|---:|
-{chr(10).join(classification)}
-| Constant no-gap | 0/46/0/290 | 0.00% | 50.00% | 0.000 |
-
-Flint's complete-case sensitivity excludes {invalid_gaps} reference-positive units with invalid answers. Across all {gaps} planned positive units, it detected {detected[1]} ({pct(detected[1]/gaps)}). Its complete-case 100% sensitivity therefore does not mean it found every gap. Five malformed JSON responses invalidated 70 units; one further unit had an invalid label/rule combination. Those 71 units remain in the primary denominator. Bolt's apparent agreement advantage was accompanied by {a['complete_case_confusion']['fn']} missed gaps and no correctly identified individual rule. Neither candidate showed useful balanced classification on this fixed design.
-
-Table 4. Rule-specific outputs. Each model cell is correct rule emissions/all rule emissions. Recall is correct emissions divided by reference-positive units. Zero emitted rules gives undefined precision, not perfect precision.
-
-| Rule | Reference positives | Bolt correct/emitted | Flint correct/emitted |
-|---|---:|---:|---:|
-{chr(10).join(rules)}
-
-The constant no-gap comparator was added descriptively after the reference prevalence was observed. It was not substituted for a prospectively declared primary endpoint. The frozen illustrative target required a lower agreement interval bound of at least 0.80: {target}. A constant no-gap response also has high agreement on this design. The threshold therefore cannot establish useful gap detection; the confusion counts and positive-class performance are necessary to interpret it. We retained the threshold and reported its weakness rather than selecting a new threshold after seeing outcomes.
-
-## 5. Interpretation and limitations
-
-The constructive checks support the stated ten-rule implementation on the supplied cases. They do not establish that the hypothetical rules are clinically appropriate. Model results show why high overall agreement must be read alongside missed gaps, false positives, and rule-specific findings. A protocol can be fully executed and yield unfavorable model performance.
-
-The sample is finite and deliberately constructed, with one seed and few positive units for several rules. Perturbations can overlap, and the design does not isolate causal effects of individual changes. The same AI-assisted work context created the detector, reference, and test design. Independent review and mutation checks reduce some implementation risk but do not create an external clinical standard. Structured context makes the task easier in some respects and may cue rule application. Results depend on the selected models, quantizations, prompt, and runtime settings. No alternate prompts or repeated stochastic generations were tested.
-
-There are no human labels, clinical ratification, real staffing schedules, patient outcomes, deployment outcomes, or measured labor savings. The original human study remains a distinct future empirical project. Its absence does not leave this explicitly authorized simulation study unexecuted.
-
-## 6. Reproduction and availability
-
-The public `simulation` directory contains the ten-rule detector, separate reference, fixed inputs, exact prompts, raw model responses to synthetic inputs, sanitized runtime metadata, validation editions, analysis, and tests. Assistant text and errors are preserved exactly; host paths and transport details are omitted through an explicit metadata allowlist. Saved observations can be rescored without loading a model. The README gives commands for detection, validation, and analysis; existing output editions are not overwritten.
-
-AI assistance contributed to design, code, review, analysis, and drafting. Actual model responses are marked as observations, and deterministic reference outputs as constructed reference data. No AI output is attributed to a human participant. The parent repository preserves the earlier workbench and its original manuscript as historical evidence.
-
-## References
-
-1. Cohen J. A coefficient of agreement for nominal scales. Educational and Psychological Measurement. 1960;20(1):37–46. https://doi.org/10.1177/001316446002000104. Publisher bibliographic record was checked in the earlier project; full text was not retrieved.
-2. Field CA, Welsh AH. Bootstrapping clustered data. Journal of the Royal Statistical Society: Series B. 2007;69(3):369–390. https://doi.org/10.1111/j.1467-9868.2007.00593.x. Publisher abstract and metadata were checked in the earlier project; no study-specific coverage guarantee is inferred.
-'''
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('results',type=Path);ap.add_argument('--out',type=Path,required=True)
-    args=ap.parse_args();result=json.loads(args.results.read_text(encoding='utf8'));text=render(result)
-    args.out.mkdir(parents=True,exist_ok=False)
-    (args.out/'MANUSCRIPT.md').write_text(text,encoding='utf8')
-    (args.out/'REPORT-SOURCE.json').write_text(json.dumps({'results_sha256':hashlib.sha256(args.results.read_bytes()).hexdigest(),'renderer_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'manuscript_sha256':hashlib.sha256((args.out/'MANUSCRIPT.md').read_bytes()).hexdigest()},indent=2)+'\n',encoding='utf8')
-    print(str(args.out/'MANUSCRIPT.md'))
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('results', type=Path)
+    ap.add_argument('--out', type=Path)
+    ap.add_argument('--check', type=Path, help='compare with an existing manuscript; write nothing')
+    ap.add_argument('--observations', type=Path, default=HERE / 'observations')
+    ap.add_argument('--template', type=Path, default=HERE / 'paper' / 'MANUSCRIPT.template.md')
+    args = ap.parse_args()
+    if bool(args.out) == bool(args.check):
+        ap.error('give exactly one of --out or --check')
+    result = json.loads(args.results.read_text(encoding='utf8'))
+    text = render(args.template.read_text(encoding='utf8'), fields(result, args.observations))
+    if args.check:
+        same = args.check.read_text(encoding='utf8') == text
+        print(('PASS: ' if same else 'FAIL: ') + f'{args.check} {"matches" if same else "differs from"} the regenerated manuscript')
+        return 0 if same else 1
+    args.out.mkdir(parents=True, exist_ok=False)
+    (args.out / 'MANUSCRIPT.md').write_text(text, encoding='utf8', newline='\n')
+    source = {
+        'edition': 'simulation-1.1',
+        'results_sha256': sha(args.results),
+        'observations_sha256': {name: sha(args.observations / f'{name}.jsonl') for name in RATERS},
+        'template_sha256': sha(args.template),
+        'generator_sha256': sha(__file__),
+        'manuscript_sha256': sha(args.out / 'MANUSCRIPT.md'),
+    }
+    (args.out / 'REPORT-SOURCE.json').write_text(json.dumps(source, indent=2) + '\n', encoding='utf8', newline='\n')
+    print(str(args.out / 'MANUSCRIPT.md'))
+    return 0
 
-if __name__=='__main__':main()
+
+if __name__ == '__main__':
+    sys.exit(main())

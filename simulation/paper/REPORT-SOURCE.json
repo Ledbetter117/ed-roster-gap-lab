@@ -1,5 +1,11 @@
 {
+  "edition": "simulation-1.1",
   "results_sha256": "a5e3d329e40430a835ffd0c76e6f9d8ec518a094ef48c240451cf476e598448e",
-  "renderer_sha256": "d078781bad3b1ce12ff5798640f03584816029361d15d3eb50492ff761e9380a",
-  "manuscript_sha256": "72d9707404c2dcddd47bb72f0056448c3cb05267c0248171ffa3f09095ff23ff"
+  "observations_sha256": {
+    "BoltBF16": "7128c5148a5774aa8ea1625c872efd8802af1a6da8aeac2468f482c86a4dbd12",
+    "FlintUD-Q3KXL": "52e4783b493318713a17955da4b93744b63e6eb73a32551b65eae21505bb8137"
+  },
+  "template_sha256": "d644112e21fc1a78ba5988e0c801fa6a4c93ef370aa9b42ba8622e0d61f8b12c",
+  "generator_sha256": "96526542c663cabcd498c7ab1a302329e140a331b6ffafeca229985060de9f7e",
+  "manuscript_sha256": "85952157915cac4768de8cc29d2855dcdd0ffeeb84ad4249b4c5086bb1ff9baa"
 }

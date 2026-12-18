@@ -1,9 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite this software and its accompanying software/protocol report. No human study result is included."
-title: "ED Roster Gap Lab: synthetic roster checking and a blinded agreement protocol"
+message: "Please cite this software and its accompanying simulation study manuscript (edition simulation-1.1). No human study result or clinical validation is included."
+title: "ED Roster Gap Lab: ten hypothetical roster rules — constructive validation of a rule detector and a two-model agreement study on structured facts"
 authors:
   - family-names: "Coulter-Ledbetter"
     given-names: "Galen"
-version: "0.1.0"
-date-released: "2026-11-03"
+version: "simulation-2026-11-21"
+date-released: "2026-11-21"
+repository-code: "https://github.com/Ledbetter117/ed-roster-gap-lab"
+url: "https://github.com/Ledbetter117/ed-roster-gap-lab/releases/tag/simulation-2026-11-21"
 license: "MIT"

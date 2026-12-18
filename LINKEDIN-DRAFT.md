@@ -1,5 +1,7 @@
 # LinkedIn draft — software release, human study pending
 
+> **Superseded.** This pre-simulation draft describes the earlier workbench. The current, unposted draft is [simulation/LINKEDIN-DRAFT.md](simulation/LINKEDIN-DRAFT.md).
+
 I built ED Roster Gap Lab to make one question testable: when does a formal staffing-rule checker agree with a clinician's judgment about a roster?
 
 The public workbench checks synthetic rosters, reports each finding against an explicit rule, and prepares a blinded labeling workflow. It also tests whether its own checks can catch deliberately planted defects.

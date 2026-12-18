@@ -1,13 +1,15 @@
-# LinkedIn draft — not posted
+# LinkedIn draft - simulation edition, not posted
 
-An 86% agreement score can hide a model that misses almost every problem.
+I commissioned a simulation study in ED Roster Gap Lab around one question: when a staffing-rule checker and a language model look at the same schedule facts, do they find the same rule gaps?
 
-I completed a simulation study in Roster Gap Lab: ten explicitly hypothetical staffing rules, 24 constructed schedules, and 336 day/shift decisions. A rule detector matched a separately implemented reference on every scored unit. Two local models then judged the same structured facts without seeing the answers.
+The study used ten hypothetical staffing rules, 24 constructed schedules and 336 day-and-shift decisions. A rule detector matched a separately written reference on all 336. That shows the two implementations agree on these constructed cases. Clinical truth is a separate question this study does not test. Two local models then judged the same structured facts without seeing any answers.
 
-Bolt reached 86.3% agreement but detected only 1 of 46 gap units—the same overall agreement as always answering “no gap.” Flint detected 32 of 46, but produced 219 false alarms and 71 invalid answers.
+Bolt agreed with the reference on 86.3% of decisions, which is exactly what a program that always answers "no gap" scores on this design, and it found 1 of the 46 gaps. Flint found 32 of the 46, with 219 false alarms and 71 answers that failed the required format. As such, the agreement number by itself would have ranked Bolt first, even though it found 1 gap in 46.
 
-The useful result is the contrast between an easy headline metric and the errors behind it. I kept the frozen protocol, actual model responses, negative results, tests, and reproduction commands in the project.
+The schedules and rules are fictional, and the study does not establish clinical validity or safe staffing. The original human-judgment study remains a separate project.
 
-This used synthetic schedules and fictional operational rules. It does not establish clinical validity or safe staffing. I used AI assistance for design, code, review, analysis, and writing; the original human-judgment study remains a separate project.
+The code and much of the writing were produced with AI assistance. The frozen protocol, raw model responses, tests and reproduction commands are in the repository.
 
 Code and paper: https://github.com/Ledbetter117/ed-roster-gap-lab
+
+Draft only. Not posted.
