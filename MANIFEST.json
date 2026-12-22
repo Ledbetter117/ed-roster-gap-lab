@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/checks.yml",
-      "sha256": "97a8ef768ebe10977b59799877d7576103e4f5b0fe73539d36a1e3138267c4bf"
+      "sha256": "cc9a347f3575ebd6227895d7eb96f42926e5d40074c8d46976b4cd45602cfdd7"
     },
     {
       "path": ".github/workflows/public-release-guard.yml",
@@ -27,7 +27,7 @@
     },
     {
       "path": ".public-release-review.json",
-      "sha256": "5374f6f90a8e900c21ebae53cc373d4550d7d16c1173024fb1bb19ef681a8f4c"
+      "sha256": "a07aea851bd9cf7165df3504b61b6f8c50b3516104f19963fc64e62caddf8ab9"
     },
     {
       "path": "CITATION.cff",
