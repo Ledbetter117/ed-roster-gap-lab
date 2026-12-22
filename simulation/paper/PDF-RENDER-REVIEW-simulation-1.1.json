@@ -1,10 +1,10 @@
 {
   "edition": "simulation-1.1",
-  "date": "2026-12-08",
-  "note": "Render check for edition simulation-1.1 (8 December 2026 regeneration after single Section 5 causal-clause fix in MANUSCRIPT.template.md). PDF-RENDER-REVIEW.json describes the simulation-1.0 PDF and is kept unchanged.",
-  "source_sha256": "85952157915cac4768de8cc29d2855dcdd0ffeeb84ad4249b4c5086bb1ff9baa",
-  "template_sha256": "d644112e21fc1a78ba5988e0c801fa6a4c93ef370aa9b42ba8622e0d61f8b12c",
-  "pdf_sha256": "d164ea93764a4958a0185263521b8e0fd10b101809e00ee27ec27225edb292d6",
+  "date": "2026-12-22",
+  "note": "Render check for edition simulation-1.1 (22 December 2026 regeneration after consolidating repeated front-matter/mid-text AI disclaimers into Section 8 provenance disclosure in MANUSCRIPT.template.md). Study data and historical tag simulation-2026-11-21 remain unchanged; PDF-RENDER-REVIEW.json describes the simulation-1.0 PDF and is kept unchanged.",
+  "source_sha256": "221c99a7232aaefa40ca965f2acf50a9a589c1873e87931e421f8c8548cb89ba",
+  "template_sha256": "786bc98996d6ddfa43b32175cff98faba1e663e2259fef7048a9b71e7b858008",
+  "pdf_sha256": "ab4862165790db800dcb865346f65478f9b969ab8d1f0e13c5e39d9a3d4dd3bd",
   "source_unchanged": false,
   "study_data_unchanged": true,
   "generator_check": "PASS",
@@ -45,54 +45,7 @@
     "skipped": 0,
     "result": "OK"
   },
-  "render_identity_with_viewed_pages": {
-    "tool": "pypdfium2 5.15.2",
-    "dpi": 100,
-    "pages": [
-      {
-        "page": 1,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "dd72b86a4b8d7478d949f91b58e1df7faf8640d1cf8f7b6178abdf1834edc61f"
-      },
-      {
-        "page": 2,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "c9d71bab5edd595f8336ead46e4d158804732f7c85dd4e3a3de00247ebad0a39"
-      },
-      {
-        "page": 3,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "1c2bb82c44ac65324390d95ba12f1f2d9e2a79068213ded24feba73f425b1831"
-      },
-      {
-        "page": 4,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "3385adc015717c06a24fc21fdce83d2d9d0ef3344b3eb4d027850ee75fd12ea7"
-      },
-      {
-        "page": 5,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "d520a64bcd08c131e4e03614ebfff679cd9050463d2f782675aa9ce230983f7a"
-      },
-      {
-        "page": 6,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "323388c1662478525bc1cd9fa8da491fddf710862671565e10cc6d7e6a92cc2d"
-      },
-      {
-        "page": 7,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "42e797e0c85ef776926c9c02f55043989184d2848b9f660d78bfa0141176ec51"
-      },
-      {
-        "page": 8,
-        "identical_to_viewed_image": true,
-        "viewed_image_sha256": "e28aaf2fde84017658235935154f0cff81ef9dd5c5c7639ba3ec94d0e6882630"
-      }
-    ],
-    "all_identical": true
-  },
-  "visual_review": "PASS (producer check): all eight pages rasterized at 100 dpi via pypdfium2 5.15.2 and visually inspected directly. Page 5 displays the corrected Section 5 Bolt positive-agreement clause cleanly above the footer; Tables 1-5 and A1 are legible with no clipping or overflow; long hashes wrap cleanly inside cells; no orphan headings or detached closing lines appear across pages 1-8.",
-  "reviewer": "Producer render check on 8 December 2026 (Windows AMD64, Python 3.13.15, ReportLab 4.4.9) following BK-1 Section 5 clause fix. It is not an independent review; GPT/Codex cross-model verification checks the successor package separately.",
+  "visual_review": "PASS (producer check, 22 December 2026): all eight rendered PDF pages visually inspected directly. Page 1 displays the updated author header and Abstract Results clause cleanly; Tables 1-5 and A1 are legible with no clipping or overflow; long hashes wrap cleanly inside cells; Section 8 provenance disclosure and Appendix A sit cleanly on page 7 and References 1-6 on page 8 with zero orphan headings or detached closing lines.",
+  "reviewer": "Producer render check on 22 December 2026 (Windows AMD64, Python 3.13.15, ReportLab 4.4.9, pypdf 6.21.4) following provenance consolidation to Section 8. Not an independent human or clinical review.",
   "status": "PASS"
 }

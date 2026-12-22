@@ -11,7 +11,7 @@
     },
     {
       "path": ".github/workflows/checks.yml",
-      "sha256": "453bbfeee49062023d5c033bcb236b6f51d53af9aca9c15164034bfb141da45d"
+      "sha256": "cc9a347f3575ebd6227895d7eb96f42926e5d40074c8d46976b4cd45602cfdd7"
     },
     {
       "path": ".github/workflows/public-release-guard.yml",
@@ -27,7 +27,7 @@
     },
     {
       "path": ".public-release-review.json",
-      "sha256": "b7d17f86cdafb1aa20af8655cb33e54c51170dece841b95c805c738a34c7e014"
+      "sha256": "a07aea851bd9cf7165df3504b61b6f8c50b3516104f19963fc64e62caddf8ab9"
     },
     {
       "path": "CITATION.cff",
@@ -219,7 +219,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "df7be46b18535f8a7ddd3c09c74e468dad127c86e1db3fe66681b0c12b423b03"
+      "sha256": "675eadd166f0459fedf6649f1c4a31ad97c91625dbccc39304bb8073f46ecd2a"
     },
     {
       "path": "RELEASE-NOTES.md",
@@ -327,7 +327,7 @@
     },
     {
       "path": "SECURITY.md",
-      "sha256": "fcbe669097a84313c803b7901150330e28b128acd7a3ad10b5e1aa7d2ad8a35b"
+      "sha256": "3e1bf7ed898a461080c12bad585ed521d918b098e911d71d5418c7535beffa70"
     },
     {
       "path": "simulation/analysis/final/RESULTS.json",
@@ -675,19 +675,19 @@
     },
     {
       "path": "simulation/paper/MANUSCRIPT.md",
-      "sha256": "85952157915cac4768de8cc29d2855dcdd0ffeeb84ad4249b4c5086bb1ff9baa"
+      "sha256": "221c99a7232aaefa40ca965f2acf50a9a589c1873e87931e421f8c8548cb89ba"
     },
     {
       "path": "simulation/paper/MANUSCRIPT.pdf",
-      "sha256": "d164ea93764a4958a0185263521b8e0fd10b101809e00ee27ec27225edb292d6"
+      "sha256": "ab4862165790db800dcb865346f65478f9b969ab8d1f0e13c5e39d9a3d4dd3bd"
     },
     {
       "path": "simulation/paper/MANUSCRIPT.template.md",
-      "sha256": "d644112e21fc1a78ba5988e0c801fa6a4c93ef370aa9b42ba8622e0d61f8b12c"
+      "sha256": "786bc98996d6ddfa43b32175cff98faba1e663e2259fef7048a9b71e7b858008"
     },
     {
       "path": "simulation/paper/PDF-RENDER-REVIEW-simulation-1.1.json",
-      "sha256": "6ea62d14c03910de46aa8bf4c273f769e621d85600ce6be9206ccd932819ecdf"
+      "sha256": "36251bcc77647038e9a7bc90c0bb8fa43201258812e7e31ae8c40255bf71cbb9"
     },
     {
       "path": "simulation/paper/PDF-RENDER-REVIEW.json",
@@ -699,7 +699,7 @@
     },
     {
       "path": "simulation/paper/REPORT-SOURCE.json",
-      "sha256": "860b83b3b8b4322667cdfb0e766cbbbe80d6463a7a7e5cb878a838615ce2989c"
+      "sha256": "a926d0174a523f13d62324656f4f83a155208c69e442579d2bdb149abb04d4dc"
     },
     {
       "path": "simulation/project_observations.py",
@@ -719,7 +719,7 @@
     },
     {
       "path": "simulation/PROVENANCE.md",
-      "sha256": "9f440c9d8f2d9dc82296568ca0183676003d5fc2a9c4e948f43832623bc521e6"
+      "sha256": "2c40d7fd4d9c533af2d6738634a915bdc3f3ec846a8b738c661cd6f2fb47b50b"
     },
     {
       "path": "simulation/RATER-CONTRACT-FREEZE.json",
@@ -735,7 +735,7 @@
     },
     {
       "path": "simulation/README.md",
-      "sha256": "6e1be666794d494c97fd4ca76a15022cac31ad36d2b29f866d14599fb7f27b39"
+      "sha256": "639791e7699220c6a5f42eda4dec86e539d4f49bf2582c494871b8c26791d7ae"
     },
     {
       "path": "simulation/reference.py",
