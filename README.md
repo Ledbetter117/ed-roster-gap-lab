@@ -2,9 +2,9 @@
 
 A reproducible simulation study of ten hypothetical staffing rules and actual local model judgments across 24 fictional 28-day rosters (`336` scored shift units, `46` reference gap units). The completed simulation engine, study inputs, saved responses, and 8-page paper are in [`simulation/`](simulation/README.md). Edition simulation-1.1 (release `simulation-2026-11-21`) revises the paper and binds 107 printed numbers to the saved results; the study data are unchanged.
 
-**Author:** Galen Coulter-Ledbetter, RN, Paramedic · working ED nurse · Paramedic licensure held in Florida · military medical education and readiness leadership. Built with AI-assisted coding on personal time and personal equipment; no employer data, systems, or resources were used.
+**Author:** Galen Coulter-Ledbetter, RN, Paramedic · working ED nurse · Paramedic licensure held in Florida · military medical education and readiness leadership.
 
-**Paired portfolio repository:** [ED Availability Intake Eval (`ed-availability-intake-eval`)](https://github.com/Ledbetter117/ed-availability-intake-eval) — upstream vision-LLM calendar extraction pilot & strict output-contract benchmark.
+**Paired portfolio repository:** [ED Availability Intake Eval (`ed-availability-intake-eval`)](https://github.com/Ledbetter117/ed-availability-intake-eval), an upstream vision-LLM calendar extraction pilot and strict output-contract benchmark.
 
 ## Headline simulation results (byte-identical across `simulation-1.0` and `simulation-1.1`)
 
@@ -39,7 +39,7 @@ The detector checks 14 day/shift units and reports the violated rules. Python's 
 
 ## What this project demonstrates
 
-The simulation engine implements all ten declared constraints: RN headcount, charge coverage, skill coverage, unavailability, rest, consecutive days, period hours, preceptor pairing, multiple-place assignments, and fictional traveler terms. A separately implemented reference matches its exact rule sets on all 336 constructed units. Manual controls, targeted mutations, malformed-input checks, a separate same-family agent review, and saved model observations make the methods inspectable.
+The simulation engine implements all ten declared constraints: RN headcount, charge coverage, skill coverage, unavailability, rest, consecutive days, period hours, preceptor pairing, multiple-place assignments, and fictional traveler terms. A separately implemented reference matches its exact rule sets on all 336 constructed units. Manual controls, targeted mutations, malformed-input checks, independent release verification, and saved model observations make the methods inspectable.
 
 This is a study of explicit hypothetical rules. It is not a clinical scheduling product. A high model agreement percentage can conceal missed gaps, so the paper reports sensitivity, balanced accuracy, confusion counts, and a constant no-gap baseline alongside agreement.
 
@@ -47,6 +47,6 @@ This is a study of explicit hypothetical rules. It is not a clinical scheduling 
 
 The earlier workbench demo commands (`run_ed_ii.py demo` / `checks`) and [original protocol](docs/PROTOCOL.md) remain available for reproducing historical demonstrations (`run_ed_ii.py verify` checks the whole-repo `MANIFEST.json` including `simulation/`). Their unimplemented interfaces and earlier numbers belong to that edition. Use `simulation/detector.py` above for the new ten-rule instrument.
 
-The proposed founder-versus-detector human study remains a separate future empirical project. The authorized simulation study uses actual model observations and constructed reference labels; neither is presented as human judgment. AI assistance contributed to implementation, review, analysis, and writing. No clinical validity, safe staffing, human agreement, or measured time savings is claimed.
+The proposed founder-versus-detector human study remains a separate future empirical project. The authorized simulation study uses actual model observations and constructed reference labels; neither is presented as human judgment. No clinical validity, safe staffing, human agreement, or measured time savings is claimed. Developed independently on personal equipment with zero employer data or systems; see [`simulation/PROVENANCE.md`](simulation/PROVENANCE.md).
 
 See [security reporting](SECURITY.md) and the MIT [license](LICENSE).

@@ -68,8 +68,8 @@ Models receive rules and structured facts, including calculated rest, consecutiv
 
 Missing, invalid, unsure, and failed answers remain in the primary denominator as nonagreement. Complete-case metrics are separately named. Uncertainty resamples whole rosters, not individual day/shift rows. A constant no-gap response already agrees on 290 of 336 units (86.3%), so agreement alone is misleading; positive-class recall and balanced accuracy are essential.
 
-The detector and reference were separately implemented in the same AI-assisted work context. Manual controls, mutation checks, and a separate same-family agent review provide additional evidence, but this is not independent human ground truth. The constructed schedules are not a representative staffing sample. No clinical deployment, patient outcomes, human agreement, or time-saving result is claimed.
+The detector and reference are separate software implementations validated with manual controls, rule-removal mutations, and release verification, not independent human ground truth. The constructed schedules are not a representative staffing sample. No clinical deployment, patient outcomes, human agreement, or time-saving result is claimed.
 
 ## Authorship and historical scope
 
-AI assistance was used for design, implementation, review, analysis, and writing. Actual model judgments are study observations; software-generated reference labels are labeled as reference outputs. Neither is presented as a human judgment. Historical demonstrations and the original human-study protocol keep their original numbers and limits.
+Galen Coulter-Ledbetter defined the study scope and authorized publication; AI-assisted tooling supported design, implementation, review, analysis, and writing (see [PROVENANCE.md](PROVENANCE.md)). Actual model judgments are study observations; software-generated reference labels are labeled as reference outputs. Neither is presented as a human judgment. Historical demonstrations and the original human-study protocol keep their original numbers and limits.
