@@ -5,6 +5,6 @@
 # It is a record for reproduction, not a new runtime requirement. CI audits it with pip-audit.
 charset-normalizer==3.5.2
 pillow==13.0.0
-pypdf==6.21.4
+pypdf==7.4.2
 pyyaml==6.0.3
 reportlab==4.4.9
